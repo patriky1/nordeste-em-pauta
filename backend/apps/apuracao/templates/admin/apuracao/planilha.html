@@ -1,0 +1,67 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block extrastyle %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'apuracao/planilha.css' %}">
+{% endblock %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <a href="{% url 'admin:index' %}">Início</a>
+  &rsaquo; <a href="{% url 'admin:app_list' app_label=opts.app_label %}">{{ opts.app_config.verbose_name }}</a>
+  &rsaquo; <a href="{% url 'admin:apuracao_apuracao_changelist' %}">Apurações</a>
+  &rsaquo; <a href="{{ urls.editar }}">{{ apuracao.titulo }}</a>
+  &rsaquo; Planilha
+</div>
+{% endblock %}
+
+{% block content %}
+<div id="planilha-apuracao"
+     data-url-dados="{{ urls.dados }}"
+     data-url-salvar="{{ urls.salvar }}"
+     data-url-adicionar="{{ urls.adicionar }}"
+     data-url-remover="{{ urls.remover }}"
+     data-pode-editar="{{ pode_editar|yesno:'1,0' }}"
+     data-csrf="{{ csrf_token }}">
+
+  <div class="ap-topo">
+    <div class="ap-links">
+      <a href="{{ urls.site }}" target="_blank" rel="noopener">Ver no site ↗</a>
+      <a href="{{ urls.editar }}">Dados da apuração</a>
+      <a href="{{ urls.locais }}">Locais e urnas</a>
+      <a href="{{ urls.cargos }}">Cargos e candidatos</a>
+    </div>
+    <div class="ap-status" id="ap-status" role="status" aria-live="polite">Carregando…</div>
+  </div>
+
+  {% if not pode_editar %}
+    <p class="ap-aviso">Você tem permissão só para visualizar esta planilha.</p>
+  {% endif %}
+
+  <div class="ap-barra">
+    <div class="ap-abas" id="ap-abas" role="tablist" aria-label="Cargos"></div>
+    <div class="ap-acoes">
+      <input type="search" id="ap-busca" placeholder="Buscar candidato…" aria-label="Buscar candidato">
+      {% if pode_editar %}
+        <button type="button" class="button" id="ap-novo-candidato">+ Candidato</button>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="ap-tabela-caixa" id="ap-tabela-caixa"></div>
+
+  <details class="ap-ajuda">
+    <summary>Como usar</summary>
+    <ul>
+      <li>Clique numa célula e digite. Ela é salva sozinha ao sair dela (Tab, clique) ou com <b>Enter</b>, que desce para a linha de baixo.</li>
+      <li>Setas ↑ ↓ andam entre as linhas. Deixe a célula <b>vazia</b> para "ainda não apurado"; digite <b>0</b> para zero votos.</li>
+      <li>Célula amarela = salvando; verde = salva; vermelha = erro (passe o mouse para ver o motivo).</li>
+      <li>O que outras pessoas digitam aparece aqui em poucos segundos, e o site público também se atualiza sozinho.</li>
+      <li>Nomes de locais, cargos e candidatos também são editáveis direto na tabela. Para mudar a ordem, use os links do topo.</li>
+      <li>Comparecimento vazio aparece no site como <i>aptos − faltosos</i>.</li>
+    </ul>
+  </details>
+</div>
+<script src="{% static 'apuracao/planilha.js' %}" defer></script>
+{% endblock %}

@@ -1,0 +1,72 @@
+/* Planilha de apuracao no Django admin. Usa as variaveis do admin (tema claro/escuro). */
+#planilha-apuracao { --ap-borda: var(--border-color, #ccc); --ap-fundo: var(--body-bg, #fff);
+  --ap-cab: var(--darkened-bg, #f8f8f8); --ap-texto: var(--body-fg, #333);
+  --ap-suave: var(--body-quiet-color, #666); --ap-acento: var(--primary, #79aec8); }
+
+.ap-topo { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.ap-links { display: flex; flex-wrap: wrap; gap: 16px; }
+.ap-status { font-size: 13px; color: var(--ap-suave); }
+.ap-status.erro { color: var(--error-fg, #ba2121); font-weight: 600; }
+.ap-status.ok::before { content: "● "; color: #2e9d5b; }
+.ap-aviso { padding: 8px 12px; background: var(--message-warning-bg, #ffc); border-radius: 4px; }
+
+.ap-barra { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.ap-abas { display: flex; flex-wrap: wrap; gap: 6px; }
+.ap-abas button { border: 1px solid var(--ap-borda); background: var(--ap-fundo); color: var(--ap-texto);
+  padding: 6px 12px; border-radius: 999px; cursor: pointer; font-size: 13px; }
+.ap-abas button[aria-selected="true"] { background: var(--ap-acento); border-color: var(--ap-acento); color: #fff; font-weight: 600; }
+.ap-acoes { display: flex; gap: 8px; align-items: center; }
+.ap-acoes input[type="search"] { padding: 6px 8px; min-width: 200px; }
+
+.ap-tabela-caixa { overflow: auto; max-height: 72vh; border: 1px solid var(--ap-borda); border-radius: 4px; }
+.ap-tabela { border-collapse: separate; border-spacing: 0; font-size: 13px; min-width: 100%; }
+.ap-tabela th, .ap-tabela td { border-right: 1px solid var(--ap-borda); border-bottom: 1px solid var(--ap-borda);
+  padding: 0; background: var(--ap-fundo); color: var(--ap-texto); white-space: nowrap;
+  vertical-align: middle; }
+.ap-tabela thead th { position: sticky; z-index: 2; background: var(--ap-cab); font-weight: 600; }
+.ap-tabela thead tr:nth-child(1) th { top: 0; }
+.ap-tabela thead tr:nth-child(2) th { top: 31px; }
+.ap-tabela thead tr:nth-child(3) th { top: 62px; }
+.ap-tabela thead tr:nth-child(4) th { top: 93px; }
+.ap-tabela thead tr:nth-child(5) th { top: 124px; }
+.ap-tabela thead th, .ap-tabela tfoot td { height: 30px; }
+.ap-tabela .fixa { position: sticky; left: 0; z-index: 3; min-width: 260px; max-width: 320px;
+  text-align: left; padding: 0 8px; box-shadow: 1px 0 0 var(--ap-borda); }
+.ap-tabela thead .fixa { z-index: 4; }
+.ap-tabela .local { text-align: center; padding: 0; border-bottom: 2px solid var(--ap-acento); }
+.ap-tabela .local-inicio { border-left: 2px solid var(--ap-acento); }
+.ap-tabela .total { font-weight: 700; text-align: right; padding: 0 10px; min-width: 70px; background: var(--ap-cab); }
+.ap-tabela tbody tr:hover td { background: var(--selected-bg, #f0f7fb); }
+.ap-tabela tfoot td { position: sticky; bottom: 0; z-index: 2; background: var(--ap-cab); font-weight: 700;
+  text-align: right; padding: 0 8px; }
+.ap-tabela tfoot td.fixa { z-index: 4; text-align: left; }
+.ap-rotulo { color: var(--ap-suave); font-weight: 600; }
+
+/* celulas editaveis */
+.ap-tabela input.cel { width: 64px; height: 30px; box-sizing: border-box; border: 2px solid transparent;
+  background: transparent; color: inherit; text-align: right; padding: 0 6px; font: inherit;
+  font-variant-numeric: tabular-nums; border-radius: 0; }
+.ap-tabela input.cel:focus { outline: none; border-color: var(--ap-acento); background: var(--ap-fundo); }
+.ap-tabela input.cel::placeholder { color: var(--ap-suave); opacity: .55; }
+.ap-tabela input.texto { width: 100%; text-align: left; }
+.ap-tabela input.secoes { text-align: center; width: 92px; }
+.ap-tabela input.local-nome { width: 100%; text-align: center; font-weight: 700; }
+.ap-tabela input.numero { width: 64px; text-align: left; color: var(--ap-suave); }
+.ap-tabela input.cel[readonly] { cursor: default; }
+.ap-tabela input.salvando { background: #fff6cc !important; color: #333; }
+.ap-tabela input.salvo { background: #d9f5e3 !important; color: #333; transition: background 1.2s; }
+.ap-tabela input.falhou { background: #fde2e2 !important; border-color: #d33 !important; color: #333; }
+.ap-tabela input.remoto { background: #e3eeff !important; color: #333; transition: background 1.5s; }
+
+.ap-candidato { display: flex; align-items: center; gap: 4px; }
+.ap-remover, .ap-mais { border: 0; background: transparent; color: var(--ap-suave); cursor: pointer;
+  font-size: 15px; line-height: 1; padding: 2px 4px; border-radius: 4px; }
+.ap-remover:hover { color: #fff; background: #ba2121; }
+.ap-mais:hover { color: #fff; background: var(--ap-acento); }
+.ap-local-cab { display: flex; align-items: center; }
+.ap-oculto { display: none; }
+.ap-vazio { padding: 24px; color: var(--ap-suave); }
+
+.ap-ajuda { margin-top: 14px; color: var(--ap-suave); }
+.ap-ajuda summary { cursor: pointer; font-weight: 600; }
+.ap-ajuda li { margin: 4px 0; }

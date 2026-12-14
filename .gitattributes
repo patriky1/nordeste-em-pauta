@@ -1,0 +1,3 @@
+# o container Linux nao executa .sh com fim de linha do Windows; o .bat precisa dele
+*.sh text eol=lf
+*.bat text eol=crlf

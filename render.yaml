@@ -1,0 +1,25 @@
+# API do Nordeste em Pauta no Render (plano gratuito). Passo a passo: PUBLICAR.md
+services:
+  - type: web
+    name: nordeste-em-pauta-api
+    runtime: docker
+    plan: free
+    region: virginia            # crie o banco do Neon em "US East (N. Virginia)", ao lado
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    dockerCommand: sh iniciar-producao.sh
+    buildFilter:
+      paths:
+        - backend/**
+    envVars:
+      - key: DEBUG
+        value: "False"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: SITE_NAME
+        value: Nordeste em Pauta
+      # sync: false = o valor e digitado no painel do Render e nunca fica no repositorio
+      - key: SITE_URL
+        sync: false
+      - key: DATABASE_URL
+        sync: false
