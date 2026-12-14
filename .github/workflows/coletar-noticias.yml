@@ -1,0 +1,47 @@
+# Coleta automatica da versao online: roda no GitHub e grava direto no banco (Neon).
+# Configurar em Settings > Secrets and variables > Actions (ver PUBLICAR.md):
+#   Secret   DATABASE_URL  endereco do banco
+#   Variable SITE_URL      endereco do site
+name: Coletar notícias
+
+on:
+  schedule:
+    # a cada 40 min (horario UTC): 0h07, 0h47, 1h27, 2h07...
+    - cron: "7,47 0-22/2 * * *"
+    - cron: "27 1-23/2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: coletar-noticias
+  cancel-in-progress: false
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      SITE_URL: ${{ vars.SITE_URL }}
+      DEBUG: "False"
+    steps:
+      - name: Conferir configuração
+        working-directory: .
+        run: |
+          if [ -z "$DATABASE_URL" ] || [ -z "$SITE_URL" ]; then
+            echo "::error::Cadastre o secret DATABASE_URL e a variable SITE_URL (ver PUBLICAR.md)."
+            exit 1
+          fi
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - run: pip install -r requirements.txt
+      - run: python manage.py coletar_noticias
