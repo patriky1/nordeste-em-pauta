@@ -4,7 +4,7 @@
 |---|---|---|
 | Banco de dados | Neon (PostgreSQL) | `python manage.py publicar_banco` |
 | API e painel (Django) | Render | `render.yaml` |
-| Site (React) | Cloudflare Pages | variáveis no painel |
+| Site (React) | Cloudflare Pages | variáveis no painel e `frontend/public/_headers` |
 | Coleta a cada 40 min | GitHub Actions | `.github/workflows/coletar-noticias.yml` |
 
 Siga na ordem. Você vai precisar de uma conta em cada serviço:
@@ -74,20 +74,25 @@ Para conferir, abra esse endereço com `/api/news/` no final: deve aparecer a li
 
 ## 4. Site (Cloudflare Pages)
 
-1. **Workers & Pages > Create > Pages > Connect to Git** e escolha o repositório.
-   Confira que é **Pages**, e não Workers.
+1. Em **Workers & Pages > Create application**, vá até o fim da página e clique em
+   **Get started** (ou **Continue to Pages**). Depois, **Import an existing Git repository**,
+   escolha o repositório e clique em **Begin setup**. Confira que é **Pages**, e não Workers:
+   o Cloudflare sugere Workers primeiro, mas este projeto está configurado para o Pages.
 2. Preencha:
 
    | Campo | Valor |
    |---|---|
    | Project name | `nordeste-em-pauta` |
+   | Production branch | `main` |
    | Build command | `npm run build` |
    | Build output directory | `dist` |
    | Root directory (em *advanced*) | `frontend` |
    | Variável `VITE_API_URL` | endereço do Render + `/api` |
    | Variável `VITE_SITE_URL` | `https://nordeste-em-pauta.pages.dev` |
 
-3. Se o nome já estiver em uso, o Cloudflare dá outro endereço. Nesse caso, corrija
+   A versão do Node vem de `frontend/.node-version`; não precisa configurar.
+
+3. Clique em **Save and Deploy**. Se o nome já estiver em uso, o Cloudflare dá outro endereço. Nesse caso, corrija
    `VITE_SITE_URL` no Cloudflare (e publique de novo) e `SITE_URL` no Render. Se o `SITE_URL`
    do Render for diferente do endereço real, o site abre, mas **sem notícias**.
 
@@ -131,5 +136,5 @@ notícias criadas em um não aparecem no outro.
 |---|---|
 | Site abre sem notícias | `SITE_URL` (Render) ou `VITE_API_URL` (Cloudflare) com endereço errado |
 | Erro 400 na API | domínio próprio na API sem `ALLOWED_HOSTS` no Render |
-| Build do Cloudflare para em "Configure VITE_API_URL" | falta a variável, ou ela não começa com `https://` |
+| Build do Cloudflare para em "Configure VITE_API_URL" ou "Configure VITE_SITE_URL" | falta a variável, ou ela não começa com `https://` |
 | Coleta falha em "Conferir configuração" | falta o secret `DATABASE_URL` ou a variable `SITE_URL` |

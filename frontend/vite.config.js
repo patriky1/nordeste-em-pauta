@@ -12,8 +12,12 @@ function enderecosDePublicacao() {
     apply: 'build',
     configResolved(config) {
       api = config.env.VITE_API_URL || ''
-      if (process.env.CF_PAGES && !api.startsWith('https://')) {
-        throw new Error('Configure VITE_API_URL no Cloudflare Pages (https://.../api). Ver PUBLICAR.md')
+      if (!process.env.CF_PAGES) return
+      // sem elas o site publicado apontaria para o localhost
+      for (const nome of ['VITE_API_URL', 'VITE_SITE_URL']) {
+        if (!config.env[nome]?.startsWith('https://')) {
+          throw new Error(`Configure ${nome} no Cloudflare Pages (https://...). Ver PUBLICAR.md`)
+        }
       }
     },
     writeBundle({ dir }) {

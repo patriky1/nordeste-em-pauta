@@ -1,0 +1,9 @@
+# Cabecalhos do Cloudflare Pages (o Vite copia este arquivo para dist/)
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# o nome destes arquivos muda a cada publicacao: podem ficar em cache por 1 ano
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
