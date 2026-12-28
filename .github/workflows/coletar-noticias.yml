@@ -6,9 +6,8 @@ name: Coletar notícias
 
 on:
   schedule:
-    # a cada 40 min (horario UTC): 0h07, 0h47, 1h27, 2h07...
-    - cron: "7,47 0-22/2 * * *"
-    - cron: "27 1-23/2 * * *"
+    # a cada 20 min: aos 7, 27 e 47 minutos de cada hora
+  - cron: "7,27,47 * * * *"
   workflow_dispatch:
 
 permissions:
