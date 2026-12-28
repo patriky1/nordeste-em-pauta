@@ -43,4 +43,6 @@ jobs:
           cache: pip
           cache-dependency-path: backend/requirements.txt
       - run: pip install -r requirements.txt
+      # cadastra as fontes novas do catalogo (nao mexe nas que ja existem)
+      - run: python manage.py coleta_fontes
       - run: python manage.py coletar_noticias
