@@ -6,8 +6,9 @@ name: Coletar notícias
 
 on:
   schedule:
-    # a cada 20 min: aos 7, 27 e 47 minutos de cada hora
-  - cron: "7,27,47 * * * *"
+    # a cada 30 min, das 5h07 as 23h37 de Brasilia (3 h a menos que o horario UTC do cron).
+    # Pausa da meia-noite as 5h para economizar o banco gratuito.
+    - cron: "7,37 0-2,8-23 * * *"
   workflow_dispatch:
 
 permissions:
