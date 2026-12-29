@@ -134,8 +134,11 @@ USE_TZ = True
 
 STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
+# A Vercel nao grava arquivos em disco: la os envios do painel ficam no banco
+MIDIA_NO_BANCO = env_bool("MIDIA_NO_BANCO", bool(env("VERCEL")))
 STORAGES = {
-    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    "default": {"BACKEND": "apps.news.midia.ArmazenamentoNoBanco" if MIDIA_NO_BANCO
+                else "django.core.files.storage.FileSystemStorage"},
     "staticfiles": {"BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"},
 }
 MEDIA_URL = "/media/"
