@@ -33,3 +33,9 @@ Tipografia: **Newsreader** (serifada, para manchetes e corpo de texto) e **IBM P
 conduz a navegação. Todo o tema vive em `styles/tokens.css`, com variante escura automática.
 
 Responsivo de 320px a 1920px; nenhum componente quebra nos pontos 320/375/390/430/768/1024/1366/1440/1920.
+
+## Banners de publicidade
+
+A imagem aparece sempre inteira, sem corte. Altura máxima: 280px no topo e dentro da matéria,
+600px na coluna lateral. Formatos que ocupam melhor o espaço: largo (970x250) no topo e na matéria;
+quadrado (800x800) ou vertical (300x600) na lateral.
