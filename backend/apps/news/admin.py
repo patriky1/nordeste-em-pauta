@@ -1,5 +1,7 @@
+from django import forms
 from django.contrib import admin
 
+from .midia import LIMITE_BYTES, LIMITE_MB
 from .models import (
     Anuncio,
     AtualizacaoAoVivo,
@@ -57,8 +59,26 @@ class VideoAdmin(admin.ModelAdmin):
     search_fields = ("titulo", "descricao")
 
 
+class AnuncioForm(forms.ModelForm):
+    class Meta:
+        model = Anuncio
+        fields = "__all__"
+        help_texts = {
+            "imagem": f"PNG, JPG, WEBP ou GIF animado, com ate {LIMITE_MB} MB.",
+            "imagem_url": "Opcional: endereco da imagem na internet. Nao e o site do anunciante.",
+            "url_destino": "Site, WhatsApp ou Instagram que abre ao clicar no banner.",
+        }
+
+    def clean_imagem(self):
+        imagem = self.cleaned_data.get("imagem")
+        if imagem and "imagem" in self.changed_data and imagem.size > LIMITE_BYTES:
+            raise forms.ValidationError(f"A imagem precisa ter no maximo {LIMITE_MB} MB.")
+        return imagem
+
+
 @admin.register(Anuncio)
 class AnuncioAdmin(admin.ModelAdmin):
+    form = AnuncioForm
     list_display = ("titulo", "anunciante", "posicao", "ativo", "impressoes", "cliques")
     list_filter = ("posicao", "ativo")
     search_fields = ("titulo", "anunciante")
