@@ -5,10 +5,9 @@
 name: Coletar notícias
 
 on:
-  schedule:
-    # a cada 30 min, das 5h07 as 23h37 de Brasilia (3 h a menos que o horario UTC do cron).
-    # Pausa da meia-noite as 5h para economizar o banco gratuito.
-    - cron: "7,37 0-2,8-23 * * *"
+  # Quem dispara e o Worker "relogio-coleta", no Cloudflare (Settings > Trigger events):
+  # a cada 30 min, das 5h07 as 23h37 de Brasilia. O agendamento do GitHub nao disparava.
+  # O Worker usa uma chave do GitHub (segredo GITHUB_TOKEN) que vence em 28/12/2027.
   workflow_dispatch:
 
 permissions:
