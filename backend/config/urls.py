@@ -10,6 +10,7 @@ from drf_spectacular.views import (
 )
 
 from apps.core.views import robots_txt, sitemap_noticias
+from apps.news.midia import servir_midia
 
 urlpatterns = [
     path("django-admin/", admin.site.urls),
@@ -32,5 +33,7 @@ urlpatterns = [
     path("sitemap.xml", sitemap_noticias, name="sitemap"),
 ]
 
-if settings.DEBUG:
+if settings.MIDIA_NO_BANCO:
+    urlpatterns.append(path("media/<path:nome>", servir_midia, name="midia"))
+elif settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
