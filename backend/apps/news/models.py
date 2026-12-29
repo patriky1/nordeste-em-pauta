@@ -336,3 +336,20 @@ class Anuncio(ModeloBase):
     def vigente(self):
         agora = timezone.now()
         return self.ativo and self.inicio <= agora and (self.fim is None or self.fim >= agora)
+
+
+class ArquivoEnviado(ModeloBase):
+    """Arquivo enviado pelo painel, guardado no proprio banco (ver apps/news/midia.py)."""
+
+    nome = models.CharField("nome", max_length=255, unique=True)
+    tipo = models.CharField("tipo", max_length=100)
+    tamanho = models.PositiveIntegerField("tamanho em bytes")
+    conteudo = models.BinaryField("conteudo")
+
+    class Meta:
+        verbose_name = "arquivo enviado"
+        verbose_name_plural = "arquivos enviados"
+        ordering = ["-criado_em"]
+
+    def __str__(self):
+        return self.nome
