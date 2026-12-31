@@ -16,9 +16,9 @@ import useSeo from '../hooks/useSeo'
 import { catalogo, noticias as servico } from '../services/noticias'
 import { ABAS_FEED } from '../utils/constantes'
 
-// a coleta roda a cada 40 min no servidor; conferir o topo a cada 2 min
+// a coleta roda a cada 30 min no servidor; conferir o topo a cada 15 min
 // faz as notícias importadas aparecerem sem o leitor recarregar a página
-const ATUALIZAR_TOPO_MS = 2 * 60 * 1000
+const ATUALIZAR_TOPO_MS = 15 * 60 * 1000
 
 const BUSCADORES = {
   'para-voce': (pagina) => servico.paraVoce({ page: pagina }),
