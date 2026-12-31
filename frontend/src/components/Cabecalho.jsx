@@ -14,6 +14,7 @@ import SinoNotificacoes from './SinoNotificacoes'
 
 const SECOES = [
   { para: '/', rotulo: 'Início', fim: true },
+  { para: '/nordeste', rotulo: 'Nordeste' },
   { para: '/ao-vivo', rotulo: 'Ao vivo', aoVivo: true },
   { para: '/tendencias', rotulo: 'Tendências' },
   { para: '/mais-lidas', rotulo: 'Mais lidas' },
