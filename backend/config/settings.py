@@ -60,6 +60,7 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
+    "apps.core.middleware.CacheListasPublicas",  # primeiro: avalia a resposta ja pronta
     "corsheaders.middleware.CorsMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
@@ -196,6 +197,8 @@ CORS_ALLOW_CREDENTIALS = True
 CSRF_TRUSTED_ORIGINS = CORS_ALLOWED_ORIGINS
 
 # ---------------------------------------------------------------- Cache
+# segundos que a Vercel guarda as listas publicas (apps/core/middleware.py); 0 desliga
+API_CACHE_SEGUNDOS = int(env("API_CACHE_SEGUNDOS", "600"))
 # Com REDIS_URL o cache fica compartilhado entre o Django, o worker e o beat do Celery
 # (necessario para o carrossel atualizar na hora em producao; a trava da coleta nao
 # depende mais do cache, ver COLETA_TRAVA_BACKEND).
@@ -248,7 +251,7 @@ COLETA_TIMEOUT_CONEXAO = float(env("COLETA_TIMEOUT_CONEXAO", "5"))
 COLETA_TIMEOUT_LEITURA = float(env("COLETA_TIMEOUT_LEITURA", "20"))
 COLETA_TAMANHO_MAXIMO_MB = float(env("COLETA_TAMANHO_MAXIMO_MB", "5"))
 COLETA_IDADE_MAXIMA_DIAS = int(env("COLETA_IDADE_MAXIMA_DIAS", "7"))
-COLETA_RETENCAO_LOGS_DIAS = int(env("COLETA_RETENCAO_LOGS_DIAS", "30"))
+COLETA_RETENCAO_LOGS_DIAS = int(env("COLETA_RETENCAO_LOGS_DIAS", "7"))
 COLETA_PONTUACAO_MINIMA = int(env("COLETA_PONTUACAO_MINIMA", "2"))
 # trava contra coletas simultaneas: auto | banco (PostgreSQL) | arquivo | cache (ver apps/coleta/trava.py)
 COLETA_TRAVA_BACKEND = env("COLETA_TRAVA_BACKEND", "auto")
