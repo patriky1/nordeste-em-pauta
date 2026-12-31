@@ -10,6 +10,7 @@ import Home from '../pages/Home'
 // code splitting: só a home vem no primeiro carregamento
 const Noticia = lazy(() => import('../pages/Noticia'))
 const Categoria = lazy(() => import('../pages/Categoria'))
+const Nordeste = lazy(() => import('../pages/Nordeste'))
 const Autor = lazy(() => import('../pages/Autor'))
 const Busca = lazy(() => import('../pages/Busca'))
 const Tendencias = lazy(() => import('../pages/Tendencias'))
@@ -50,6 +51,7 @@ export default function Rotas() {
           <Route index element={<Home />} />
           <Route path="noticia/:slug" element={<Noticia />} />
           <Route path="categoria/:slug" element={<Categoria />} />
+          <Route path="nordeste" element={<Nordeste />} />
           <Route path="autor/:username" element={<Autor />} />
           <Route path="busca" element={<Busca />} />
           <Route path="tendencias" element={<Tendencias />} />
