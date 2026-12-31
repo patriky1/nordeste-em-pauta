@@ -1,7 +1,7 @@
 """Apaga as noticias IMPORTADAS antigas, para o banco gratuito nao encher.
 
     python manage.py coleta_limpar_antigas --simular    # so conta
-    python manage.py coleta_limpar_antigas              # apaga as com mais de 30 dias
+    python manage.py coleta_limpar_antigas              # apaga as com mais de 20 dias
     python manage.py coleta_limpar_antigas --dias 60
 
 A exclusao e definitiva. Ficam sempre: as materias da redacao (sem fonte externa nem
@@ -26,8 +26,8 @@ class Command(BaseCommand):
     help = "Apaga noticias importadas antigas, sem comentario nem favorito."
 
     def add_arguments(self, parser):
-        parser.add_argument("--dias", type=int, default=30,
-                            help="Apaga as publicadas ha mais que isso (padrao: 30).")
+        parser.add_argument("--dias", type=int, default=20,
+                            help="Apaga as publicadas ha mais que isso (padrao: 20).")
         parser.add_argument("--simular", action="store_true", help="So conta, sem apagar.")
 
     def handle(self, *args, **opcoes):
