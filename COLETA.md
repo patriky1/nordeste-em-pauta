@@ -227,7 +227,7 @@ O que acontece em cada rodada:
   marcada com erro e as outras seguem normalmente.
 - **Notícias antigas** (mais de `COLETA_IDADE_MAXIMA_DIAS`, padrão 7 dias) são ignoradas.
 - **Logs:** cada rodada gera um registro em "Execuções da coleta"; os registros com mais de
-  30 dias são apagados sozinhos (`COLETA_RETENCAO_LOGS_DIAS`).
+  7 dias são apagados sozinhos (`COLETA_RETENCAO_LOGS_DIAS`).
 - **Carrossel:** quando entra notícia nova, o cache do carrossel é limpo. A página inicial
   confere a cada 2 minutos (e quando o leitor volta para a aba) e mostra as novidades sem
   recarregar a página.
