@@ -36,8 +36,8 @@ class LimparAntigasTests(BaseColeta):
         return set(Noticia.objects.values_list("titulo", flat=True))
 
     def test_apaga_so_importadas_antigas_sem_interacao(self):
-        self.noticia("antiga", 31)
-        self.noticia("recente", 29)
+        self.noticia("antiga", 21)
+        self.noticia("recente", 19)
         self.noticia("redacao", 300, importada=False)
         Comentario.objects.create(noticia=self.noticia("comentada", 90), autor=self.usuario,
                                   conteudo="oi")
