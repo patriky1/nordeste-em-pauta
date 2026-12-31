@@ -133,6 +133,11 @@ FONTES_BRASILEIRAS = [
     ("DW Brasil", "https://rss.dw.com/xml/rss-br-all", "https://www.dw.com/pt-br", "mundo"),
     ("RFI Brasil", "https://www.rfi.fr/br/rss", "https://www.rfi.fr/br/", "mundo"),
 
+    # as do Nordeste ficam na lista abaixo e entram no catalogo no fim do arquivo
+]
+
+# Alimentam tambem a aba "Nordeste" do site (GET /api/news/?regiao=nordeste)
+FONTES_NORDESTE = [
     # ---- Nordeste (feeds conferidos em 28/12/2026: respondem, tem noticias do dia) ----
     # g1 nos nove estados
     ("g1 — Paraíba", "https://g1.globo.com/rss/g1/pb/paraiba/",
@@ -198,3 +203,5 @@ FONTES_BRASILEIRAS = [
     ("Agência Eco Nordeste", "https://agenciaeconordeste.com.br/feed/",
      "https://agenciaeconordeste.com.br", "brasil"),
 ]
+
+FONTES_BRASILEIRAS += FONTES_NORDESTE
