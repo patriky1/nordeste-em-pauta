@@ -461,7 +461,7 @@ def sincronizar_fonte(fonte, *, autor=None, leitor=None):
 
 
 def limpar_execucoes_antigas():
-    dias = int(_config("COLETA_RETENCAO_LOGS_DIAS", 30))
+    dias = int(_config("COLETA_RETENCAO_LOGS_DIAS", 7))
     limite = timezone.now() - timedelta(days=dias)
     apagadas, _ = ExecucaoColeta.objects.filter(iniciada_em__lt=limite).delete()
     return apagadas
