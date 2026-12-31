@@ -16,8 +16,8 @@ export default function BarraUrgente() {
     return () => clearInterval(id)
   }, [itens.length])
 
-  // a coleta roda a cada 40 min no servidor: confere a faixa a cada 2 min, sem piscar
-  useIntervalo(() => recarregar({ silencioso: true }), 2 * 60 * 1000)
+  // a coleta roda a cada 30 min no servidor: confere a faixa a cada 15 min, sem piscar
+  useIntervalo(() => recarregar({ silencioso: true }), 15 * 60 * 1000)
 
   if (!itens.length) return null
   const atual = itens[indice % itens.length]
